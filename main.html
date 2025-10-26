@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>The Code & Creatives of Bella W.</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap');
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background: #aaa;
+                color: #fff;
+                margin: 0;
+                padding: 0;
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            body::before {
+                content: '';
+                position:fixed;
+                background: 
+                    radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.2) 0%, transparent 40%),
+                    radial-gradient(circle at 50% 50%, rgba(147, 51, 234, 0.2) 0%, transparent 40%),
+                    radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 40%);
+                pointer-events: none;
+                animation: float 15s ease-in-out infinite;
+            }
+
+            @keyframes float {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                33% { transform: translate(30px, -30px) scale(1); }
+                66% { transform: transflate(-20px, 20px) scale (1); }
+            }
+            header {
+                text-align: center;
+                padding: 6rem 2rem 3rem;
+                position: relative;
+                z-index: 1;
+                animation: fadeInUp 1s ease-out;
+            }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            header h1 {
+                font-family: 'Space Grotesk', sans-serof;
+                font-size: clamp(2.5rem, 8vw, 5rem);
+                margin-bottom: 1rem;
+                font-weight: 700;
+                background: linear-gradient(135deg, #ffff 0%, #fff 50%, #a78bfa 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color:transparent;
+                background-clip: text;
+                letter-spacing: -0.02em;
+                animation: glow 3s ease-in-out infinite;
+            }
+
+            header p {
+                font-size: clamp(1rem, 3vw, 1.3rem);
+                color: rgba(255, 255, 255, 0.85);
+                max-width: 700px;
+                margin: 0 auto;
+                line-height: 1.6;
+                font-weight: 400;
+            }
+
+            @keyframes glow {
+                0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3); }
+                50% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.5);}
+            }
+
+            .highlight {
+                background: linear-gradient(135deg, #ffff 0%, #06b6d4 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                font-weight: 600;
+            }
+
+            .fun {
+                background: linar-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                font-weight: 600;
+            }
+
+            nav {
+                display: flex;
+                justify-content: center;
+                gap: 2rem;
+                padding: 1rem;
+                position: sticky;
+                top: 0;
+                background: rgba(10, 10, 10, 0.8);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+                z-index: 100;
+                animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            }
+
+            nav a {
+                color: rgba(255, 255, 255, 0.7);
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                position: relative;
+                padding: 0.5rem 0;
+            }
+
+            nav a::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, #ffff, #a78bfa);
+                transition: width 0.3s ease;
+            }
+
+            nav a:hover {
+                color: #ffff;
+            }
+
+            nav a:hover::after{
+                width: 100%;
+            }
+
+            .about {
+                max-width: 800px;
+                margin: 3rem auto;
+                padding: 0 2rem;
+                position: relative;
+                z-index: 1;
+                animation: fadeInUp 0.8s ease-out 0.3s backwards;
+            }
+
+            .about-card {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(0, 255, 255, 0.2);
+                border-radius: 24px;
+                padding: 2.5rem;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .about-card::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+                animation: rotate 20s linear infinite;
+            }
+
+            @keyframes rotate {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+
+            .about-card h2 {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 2rem;
+                margin-bottom: 1.3rem;
+                color: #ffff;
+                position: relative;
+                z-index: 1;
+            }
+
+            .about-card p {
+                color: rgba(255, 255, 255, 0.8);
+                line-height: 1.8;
+                font-size: 1.05rem;
+                margin-bottom: 1rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            .projects {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 2rem;
+                padding: 3rem clamp(1rem, 8vw, 8rem) 4rem;
+                max-width: 1400px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 1;
+            }
+
+            .section-title {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 2.5rem;
+                text-align: center;
+                margin: 3rem 0 1rem;
+                background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                position: relative;
+                z-index: 1;
+            }
+
+            .card {
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(0, 255, 255, 0.2);
+                border-radius: 24px;
+                padding: 2.5rem;
+                transition: all 0.4s cubic-bezier(0.4, 0 0.2, 1);
+                position: relative;
+                overflow: hidden;
+                animation: fadeInUp 0.8s ease-out backwards;
+            }
+
+            .card:nth-child(1) { animation-delay: 0.4s; }
+            .card:nth-child(2) { animation-delay: 0.5s; }
+            .card:nth-child(3) { animation-delay: 0.6s; }
+
+            .card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(147, 51, 234, 0.05) 100%);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+            .card:hover::before {
+                opacity: 1;
+            }
+
+            .card:hover {
+                transform: translateY(-12px);
+                box-shadow: 0 20px 60px rgba(0, 255, 255, 0.3);
+                border-color: rgba(0, 255, 255, 0.5);
+            }
+
+            .card h2 {
+                font-family: 'Space Grotesk', snas-serif;
+                margin: 0 0 1rem 0;
+                font-size: 1.75rem;
+                color: #fff;
+                font-weight: 700;
+                letter-spacing: -0.01em;
+                position: relative;
+                z-index: 1;
+            }
+
+            .card p {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 1rem;
+                line-height: 1.7;
+                position: relative;
+                z-index: 1;
+                margin-bottom: 1.5rem;
+            }
+
+            .card-accent {
+                position: absolute;
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                top: -50px;
+                right: -50px;
+                opacity: 0.5;
+                filter: blur(30px);
+            }
+
+            .card:nth-child(1) .card-accent {
+                background: radial-gradient(circle, #fff 0%, transparent 70%);
+            }
+
+            .card:nth-child(2) .card-accent {
+                background: radial-gradient(circle, #a78bfa 0%, transparent 70%);
+            }
+
+            .card:nth-child(3) .card-accent {
+                background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+            }
+
+            .card-buttons {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+                position: relative;
+                z-index: 1;
+            }
+
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                backdrop-filter: blur(10px);
+                animation: fadeIn 0.3s ease;
+            }
+
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            .modal-content {
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(30px);
+                border: 1px solid rgba(0, 255, 255, 0.3);
+                margin: 5% auto;
+                padding: 3rem;
+                border-radius: 24px;
+                max-width: 700px;
+                position: relative;
+                animation: slideUp 0.4s ease;
+                box-shadow: 0 20px 60px rgba(0, 255, 255, 0.4);
+            }
+
+            @keyframes slideUp {
+                from { opacity: 0; transform: translateY(50px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .close {
+                color: #fff;
+                float: right;
+                font-size: bold;
+                cursor: pointer;
+                line-height: 1;
+                transition: all 0.2s ease;
+            }
+
+            .close:hover {
+                transform: scale(1) rotate(90deg);
+                color: #a78bfa;
+            }
+
+            .modal h2 {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 2rem;
+                margin: 1.5rem;
+                color: #fff;
+            }
+
+            .modal p {
+                color: rgba(255, 255, 255, 0.85);
+                line-height: 1.8;
+                margin-bottom: 1rem;
+            }
+
+            .modal ul {
+                color: rgba(255, 255, 255, 0.85);
+                line-height: 1.8;
+                margin: 1rem 0 1rem 1.5rem;
+            }
+
+            .modal-buttons {
+                display: flex;
+                gap: 1rem;
+                margin-top: 2rem;
+                flex-wrap: wrap;
+            }
+
+            footer {
+                text-align: center;
+                padding: 3rem 2rem;
+                font-size: 0.95rem;
+                color: rgba(255, 255, 255, 0.5);
+                position: relative;
+                z-index: 1;
+                border-top: 1px solid rgba(0, 255, 255, 0.1);
+            }
+
+            footer p {
+                margin: 0;
+                font-weight: 400;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                border-radius: 12px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                font-size: 0.95rem;
+                cursor: pointer;
+                border: none;
+                font-family: 'Inter', sans-serif;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #fff 0%, #06b6d4 100%);
+                color: #aaa;
+                box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(0, 255, 255, 0.5);
+            }
+
+            .btn-secondary {
+                background: rgba(255, 255, 255, 0.05);
+                color: #fff;
+                border: 1px solid rgba(0, 255, 255, 0.3);
+            }
+
+            .btn-secondary:hover {
+                background: rgba(0, 255, 255, 0.1);
+                border-color: rgba(0, 255, 255, 0.5);
+                transform: translateY(-2px);
+            }
+
+            @media (max-width: 800px) {
+                header {
+                    padding: 4rem 1.5rem 2rem;
+                }
+
+                nav {
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+
+                .about {
+                    padding: 0 1.5rem;
+                }
+
+                .about-card {
+                    padding: 2rem;
+                }
+
+                .projects {
+                    grid-template-columns: 1fr;
+                    padding: 2rem 1.5rem 3rem;
+                }
+
+                .card {
+                    padding: 2rem;
+                }
+
+                .modal-content {
+                    margin: 10% 1rem;
+                    padding: 2rem;
+                }
+
+                .card-buttons {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+        </nav>
+
+        <header>
+            <h1>The Code & Creatives of Bella W.</h1>
+        </header>
+
+        <section id="about" class="about">
+            <div class="about-card">
+                <h2>About Me</h2>
+                <p>Hiiiiii! I'm Bella — a creator who lives at the intersection of code and creativity. I believe the best projects are the ones that make you stop and think "wait, how does that work?" and then pull you in to explore.</p>
+                <p>Whether I'm visualizing infinite fractals, building productivity tools with personality, or creating platforms to help people practice their craft, I'm always looking for ways to make technology feel more human, more playful, and more alive.</p>
+                <p>When I'm not coding, you'll find me exploring mathematical curiosities, experimenting with new design trends, or thinking about how we can build tools that genuinely help people grow.</p>
+                <div class="skills">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">WebGL</span>
+                    <span class="skill-tag">Electron</span>
+                    <span class="skill-tag">CSS/Animation</span>
+                    <span class="skill-tag">UI/UX Design</span>
+                </div>
+            </div>
+        </section>
+
+        <h2 id="projects" class="section-title">Projects</h2>
+
+        <section class="projects">
+            <div class="card">
+                <div class="card-accent"></div>
+                <h2>Infinity Visualizer</h2>
+                <p>A real-time fractal explorer that brings the Mandelbrot, Julia, and Burning Ship sets to life. Built to make chaos and math feel visual, intuitive, and endlessly explorable.</p>
+                <div class="card-buttoms">
+                    <button class="btn btn-primary" onclick="openModal('modal1')">Learn More</button>
+                    <button class="btn btn-secondary">Try It!</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-accent"></div>
+                <h2>Procrastination Timer</h2>
+                <p>A focus app with personality — animated feedback and humorous "roasts" that make productivity fun instead of painful. Built with Electron, HTML, and CSS.</p>
+                <div class="card-buttoms">
+                    <button class="btn btn-primary" onclick="openModal('modal2')">Learn More</button>
+                    <a href="#" class="btn btn-secondary">Download App</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-accent"></div>
+                <h2>INeedToPracticeMoreImpromptus</h2>
+                <p>A simple but powerful speech practice site that gives random prompts, timed prep, and a 5-minute recording window — perfect for honing impromptu speaking skills.</p>
+                <div class="card-buttoms">
+                    <button class="btn btn-secondary">Try It!</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="modal1" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal1')">&times;</span>
+                <h2>Infinity Visualizer</h2>
+                <p>Ever wondered what infinity looks like? This interactive fractal explorer lets you dive deep into the mathematical beauty of the Mandelbrot set, Julia sets, and the Burning Ship fractal.</p>
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Real-time rendering with GPU acceleration</li>
+                    <li>Infinite zoom capabilities — explore as deep as you want</li>
+                    <li>Multiple fractal types with customizable parameters</li>
+                    <li>Color palette editor for creating stunning visualizations</li>
+                    <li>Screenshot and share your discoveries</li>
+                </ul>
+                <p><strong>Tech Stack:</strong>WebGL, JavaScript, HTML5 Canvas</p>
+                <p>This project taught me a lot about optimization, complex mathematics, and how to make abstract concepts tangible and interactive.</p>
+                <div class="modal-buttons">
+                    <a href="#" class="btn btn-primary">Check it out here!</a>
+                    <a href="#" class="btn btn-secondary">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal2" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal2')">&times;</span>
+                <h2>Procrastination Timer</h2>
+                <p>Productivity apps are usually boring. This one isn't. It combines Pomodoro timing with playful animations and personality-driven feedback that actually makes you want to focus.</p>
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Customizable work/break intervals</li>
+                    <li>Humorous "roasts" when you try to quit early</li>
+                    <li>Animated characters that react to your progress</li>
+                    <li>Daily streak tracking and statistics</li>
+                    <li>Minimal design that stays out of your way</li>
+                </ul>
+                <p><strong>Tech Stack:</strong>Electron, Javascript, CSS</p>
+                <p>Built this because I was tired of productivity apps that felt like chores. Sometimes you need a little personality to stay motivated</p>
+                <div class="modal-buttons">
+                    <a href="#" class="btn btn-primary">Download for Mac</a>
+                    <a href="#" class="btn btn-secondary">View on Github</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal3" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('modal3')">&times;</span>
+                <h2>INeedToPracticeMoreImpromptus</h2>
+                <p>Public speaking is a skill, and like any skill, it gets better with practice. This tool gives you random prompts and timed practice sessions to build confidence in impromptu speaking.</p>
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Hundreds of diverse speaking prompts</li>
+                    <li>Timed preparation period (30 seconds to 2 minutes)</li>
+                    <li>5-minute speaking timer with visual cues</li>
+                    <li>Progress tracking across sessions</li>
+                    <li>Category filters (persuasive, informative, storytelling, etc.)</li>
+                </ul>
+                <p><strong>Tech Stack:</strong>React, JavaScript, Local Storage</p>
+                <p>Created this after joining a debate club and realizing I need more structured practice. Now it's helping others get better at thinking on their feet.</p>
+                <div class="modal-buttons">
+                    <a href="#" class="btn btn-primary">Start Focusing</a>
+                    <a href="#" class="btn btn-secondary">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function openModal(modalId) {
+                document.getElementById(modalId).style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            window.onclick = function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modals = focument.querySelectrAll('.modal');
+                    modals.forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    target,scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        </script>
+    </body>
+</html>
