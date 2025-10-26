@@ -13,14 +13,19 @@
                 box-sizing: border-box;
             }
 
+            html {
+                scroll-behavior: smooth;
+            }
+
             body {
                 font-family: 'Inter', sans-serif;
-                background: #aaa;
+                background: #0a0a0a;
                 color: #fff;
                 margin: 0;
                 padding: 0;
                 overflow-x: hidden;
                 position: relative;
+                cursor: none;
             }
 
             body::before {
@@ -327,6 +332,31 @@
                 to { opacity: 1; }
             }
 
+            .skills {
+                display: flex;
+                gap: 0.75rem;
+                flex-wrap: wrap;
+                margin-top: 1.5rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            .skill-tag {
+                padding: 0.5rem 1rem;
+                background: rgba(0, 255, 255, 0.1);
+                border: 1px solid rgba(0, 255, 255, 0.3);
+                border-radius: 20px;
+                font-size: 0.9rem;
+                color: #fff;
+                transition: all 0.3s ease;
+            }
+
+            .skill-tag:hover {
+                background: rgba(0, 255, 255, 0.2);
+                transform: translateY(-2px);
+                box-shadow:0 5px 15pz rgba(0, 255, 255, 0.3);
+            }
+
             .modal-content {
                 background: rgba(10, 10, 10, 0.95);
                 backdrop-filter: blur(30px);
@@ -417,7 +447,7 @@
 
             .btn-primary {
                 background: linear-gradient(135deg, #fff 0%, #06b6d4 100%);
-                color: #aaa;
+                color: #0a0a0a;
                 box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
             }
 
@@ -476,167 +506,177 @@
             }
         </style>
     </head>
-    <body>
-        <nav>
-            <a href="#about">About Me</a>
-            <a href="#projects">Projects</a>
-        </nav>
+<body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+  </nav>
 
-        <header>
-            <h1>The Code & Creatives of Bella W.</h1>
-        </header>
+  <header>
+    <h1>The <span class="highlight">Code</span> & <span class="highlight">Creatives</span> of <span class="fun">Bella W.</span></h1>
+  </header>
 
-        <section id="about" class="about">
-            <div class="about-card">
-                <h2>About Me</h2>
-                <p>Hiiiiii! I'm Bella — a creator who lives at the intersection of code and creativity. I believe the best projects are the ones that make you stop and think "wait, how does that work?" and then pull you in to explore.</p>
-                <p>Whether I'm visualizing infinite fractals, building productivity tools with personality, or creating platforms to help people practice their craft, I'm always looking for ways to make technology feel more human, more playful, and more alive.</p>
-                <p>When I'm not coding, you'll find me exploring mathematical curiosities, experimenting with new design trends, or thinking about how we can build tools that genuinely help people grow.</p>
-                <div class="skills">
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">WebGL</span>
-                    <span class="skill-tag">Electron</span>
-                    <span class="skill-tag">CSS/Animation</span>
-                    <span class="skill-tag">UI/UX Design</span>
-                </div>
-            </div>
-        </section>
+  <section id="about" class="about">
+    <div class="about-card">
+      <h2>About Me</h2>
+      <p>Hiii! I'm Bella — a creator who lives at the intersection of code and creativity. I believe the best projects are the ones that make you stop and think "wait, how does that work?" and then pull you in to explore.</p>
+      <p>Whether I'm visualizing infinite fractals, building productivity tools with personality, or creating platforms to help people practice their craft, I'm always looking for ways to make technology feel more human, more playful, and more alive.</p>
+      <p>When I'm not coding, you'll find me exploring mathematical curiosities, experimenting with new design trends, or thinking about how we can build tools that genuinely help people grow.</p>
+      <div class="skills">
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">WebGL</span>
+        <span class="skill-tag">Electron</span>
+        <span class="skill-tag">CSS/Animation</span>
+        <span class="skill-tag">UI/UX Design</span>
+      </div>
+    </div>
+  </section>
 
-        <h2 id="projects" class="section-title">Projects</h2>
+  <h2 id="projects" class="section-title">Projects</h2>
 
-        <section class="projects">
-            <div class="card">
-                <div class="card-accent"></div>
-                <h2>Infinity Visualizer</h2>
-                <p>A real-time fractal explorer that brings the Mandelbrot, Julia, and Burning Ship sets to life. Built to make chaos and math feel visual, intuitive, and endlessly explorable.</p>
-                <div class="card-buttoms">
-                    <button class="btn btn-primary" onclick="openModal('modal1')">Learn More</button>
-                    <button class="btn btn-secondary">Try It!</button>
-                </div>
-            </div>
+  <section class="projects">
+    <div class="card">
+      <div class="card-accent"></div>
+      <h2>Infinity Visualizer</h2>
+      <p>A real-time fractal explorer that brings the Mandelbrot, Julia, and Burning Ship sets to life. Built to make chaos and math feel visual, intuitive, and endlessly explorable.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary" onclick="openModal('modal1')">Learn More</button>
+        <a href="#" class="btn btn-secondary">Try It!</a>
+      </div>
+    </div>
 
-            <div class="card">
-                <div class="card-accent"></div>
-                <h2>Procrastination Timer</h2>
-                <p>A focus app with personality — animated feedback and humorous "roasts" that make productivity fun instead of painful. Built with Electron, HTML, and CSS.</p>
-                <div class="card-buttoms">
-                    <button class="btn btn-primary" onclick="openModal('modal2')">Learn More</button>
-                    <a href="#" class="btn btn-secondary">Download App</a>
-                </div>
-            </div>
+    <div class="card">
+      <div class="card-accent"></div>
+      <h2>Procrastination Timer</h2>
+      <p>A focus app with personality — animated feedback and humorous "roasts" that make productivity fun instead of painful. Built with Electron, HTML, and CSS.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary" onclick="openModal('modal2')">Learn More</button>
+        <a href="#" class="btn btn-secondary">Download App</a>
+      </div>
+    </div>
 
-            <div class="card">
-                <div class="card-accent"></div>
-                <h2>INeedToPracticeMoreImpromptus</h2>
-                <p>A simple but powerful speech practice site that gives random prompts, timed prep, and a 5-minute recording window — perfect for honing impromptu speaking skills.</p>
-                <div class="card-buttoms">
-                    <button class="btn btn-secondary">Try It!</button>
-                </div>
-            </div>
-        </section>
+    <div class="card">
+      <div class="card-accent"></div>
+      <h2>INeedToPracticeMoreImpromptus</h2>
+      <p>A simple but powerful speech practice site that gives random prompts, timed prep, and a 5-minute recording window — perfect for honing impromptu speaking skills.</p>
+      <div class="card-buttons">
+        <button class="btn btn-primary" onclick="openModal('modal3')">Learn More</button>
+        <a href="#" class="btn btn-secondary">Start Practising!</a>
+      </div>
+    </div>
+  </section>
 
-        <div id="modal1" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('modal1')">&times;</span>
-                <h2>Infinity Visualizer</h2>
-                <p>Ever wondered what infinity looks like? This interactive fractal explorer lets you dive deep into the mathematical beauty of the Mandelbrot set, Julia sets, and the Burning Ship fractal.</p>
-                <p><strong>Key Features:</strong></p>
-                <ul>
-                    <li>Real-time rendering with GPU acceleration</li>
-                    <li>Infinite zoom capabilities — explore as deep as you want</li>
-                    <li>Multiple fractal types with customizable parameters</li>
-                    <li>Color palette editor for creating stunning visualizations</li>
-                    <li>Screenshot and share your discoveries</li>
-                </ul>
-                <p><strong>Tech Stack:</strong>WebGL, JavaScript, HTML5 Canvas</p>
-                <p>This project taught me a lot about optimization, complex mathematics, and how to make abstract concepts tangible and interactive.</p>
-                <div class="modal-buttons">
-                    <a href="#" class="btn btn-primary">Check it out here!</a>
-                    <a href="#" class="btn btn-secondary">View on GitHub</a>
-                </div>
-            </div>
-        </div>
+  <!-- modal 1: Infinity Visualizer -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+      <h2>Infinity Visualizer</h2>
+      <p>Ever wondered what infinity looks like? This interactive fractal explorer lets you dive deep into the mathematical beauty of the Mandelbrot set, Julia sets, and the Burning Ship fractal.</p>
+      <p><strong>Key Features:</strong></p>
+      <ul>
+        <li>Real-time rendering with GPU acceleration</li>
+        <li>Infinite zoom capabilities — explore as deep as you want</li>
+        <li>Multiple fractal types with customizable parameters</li>
+        <li>Color palette editor for creating stunning visualizations</li>
+        <li>Screenshot and share your discoveries</li>
+      </ul>
+      <p><strong>Tech Stack:</strong> WebGL, JavaScript, HTML5 Canvas</p>
+      <p>This project taught me a lot about optimization, complex mathematics, and how to make abstract concepts tangible and interactive.</p>
+      <div class="modal-buttons">
+        <a href="#" class="btn btn-primary">Check it out!</a>
+        <a href="#" class="btn btn-secondary">View on GitHub</a>
+      </div>
+    </div>
+  </div>
 
-        <div id="modal2" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('modal2')">&times;</span>
-                <h2>Procrastination Timer</h2>
-                <p>Productivity apps are usually boring. This one isn't. It combines Pomodoro timing with playful animations and personality-driven feedback that actually makes you want to focus.</p>
-                <p><strong>Key Features:</strong></p>
-                <ul>
-                    <li>Customizable work/break intervals</li>
-                    <li>Humorous "roasts" when you try to quit early</li>
-                    <li>Animated characters that react to your progress</li>
-                    <li>Daily streak tracking and statistics</li>
-                    <li>Minimal design that stays out of your way</li>
-                </ul>
-                <p><strong>Tech Stack:</strong>Electron, Javascript, CSS</p>
-                <p>Built this because I was tired of productivity apps that felt like chores. Sometimes you need a little personality to stay motivated</p>
-                <div class="modal-buttons">
-                    <a href="#" class="btn btn-primary">Download for Mac</a>
-                    <a href="#" class="btn btn-secondary">View on Github</a>
-                </div>
-            </div>
-        </div>
+  <!-- Modal 2: Procrastination Timer -->
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+      <h2>Procrastination Timer</h2>
+      <p>Productivity apps are usually boring. This one isn't. It combines Pomodoro timing with playful animations and personality-driven feedback that actually makes you want to focus.</p>
+      <p><strong>Key Features:</strong></p>
+      <ul>
+        <li>Customizable work/break intervals</li>
+        <li>Humorous "roasts" when you try to quit early</li>
+        <li>Animated characters that react to your progress</li>
+        <li>Daily streak tracking and statistics</li>
+        <li>Minimal design that stays out of your way</li>
+      </ul>
+      <p><strong>Tech Stack:</strong> Electron, JavaScript, CSS Animations</p>
+      <p>Built this because I was tired of productivity apps that felt like chores. Sometimes you need a little personality to stay motivated.</p>
+      <div class="modal-buttons">
+        <a href="#" class="btn btn-primary">Download for Mac/Windows →</a>
+        <a href="#" class="btn btn-secondary">View on GitHub</a>
+      </div>
+    </div>
+  </div>
 
-        <div id="modal3" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('modal3')">&times;</span>
-                <h2>INeedToPracticeMoreImpromptus</h2>
-                <p>Public speaking is a skill, and like any skill, it gets better with practice. This tool gives you random prompts and timed practice sessions to build confidence in impromptu speaking.</p>
-                <p><strong>Key Features:</strong></p>
-                <ul>
-                    <li>Hundreds of diverse speaking prompts</li>
-                    <li>Timed preparation period (30 seconds to 2 minutes)</li>
-                    <li>5-minute speaking timer with visual cues</li>
-                    <li>Progress tracking across sessions</li>
-                    <li>Category filters (persuasive, informative, storytelling, etc.)</li>
-                </ul>
-                <p><strong>Tech Stack:</strong>React, JavaScript, Local Storage</p>
-                <p>Created this after joining a debate club and realizing I need more structured practice. Now it's helping others get better at thinking on their feet.</p>
-                <div class="modal-buttons">
-                    <a href="#" class="btn btn-primary">Start Focusing</a>
-                    <a href="#" class="btn btn-secondary">View on GitHub</a>
-                </div>
-            </div>
-        </div>
+  <!-- Modal 3: Speech Practice -->
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal3')">&times;</span>
+      <h2>INeedToPracticeMoreImpromptus</h2>
+      <p>Public speaking is a skill, and like any skill, it gets better with practice. This tool gives you random prompts and timed practice sessions to build confidence in impromptu speaking.</p>
+      <p><strong>Key Features:</strong></p>
+      <ul>
+        <li>Hundreds of diverse speaking prompts</li>
+        <li>Timed preparation period (30 seconds to 2 minutes)</li>
+        <li>5-minute speaking timer with visual cues</li>
+        <li>Progress tracking across sessions</li>
+        <li>Category filters (persuasive, informative, storytelling, etc.)</li>
+      </ul>
+      <p><strong>Tech Stack:</strong> React, JavaScript, Local Storage</p>
+      <p>Created this after joining a debate club and realizing I needed more structured practice. Now it's helping others get better at thinking on their feet.</p>
+      <div class="modal-buttons">
+        <a href="#" class="btn btn-primary">Check it out!</a>
+        <a href="#" class="btn btn-secondary">View on GitHub</a>
+      </div>
+    </div>
+  </div>
 
-        <script>
-            function openModal(modalId) {
-                document.getElementById(modalId).style.display = 'block';
-                document.body.style.overflow = 'hidden';
-            }
+  <footer>
+    <p>© 2025 Bella Wang</p>
+  </footer>
 
-            function closeModal(modalId) {
-                document.getElementById(modalId).style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
 
-            window.onclick = function(e) {
-                if (e.target.classList.contains('modal')) {
-                    e.target.style.display = 'none';
-                    document.body.style.overflow = 'auto';
-                }
-            }
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
 
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    const modals = focument.querySelectrAll('.modal');
-                    modals.forEach(modal => {
-                        modal.style.display = 'none';
-                    });
-                    document.body.style.overflow = 'auto';
-                }
-            });
+    window.onclick = function(e) {
+      if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    }
 
-            document.querySelectorAll('nav a').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    target,scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            });
-        </script>
-    </body>
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+          modal.style.display = 'none';
+        });
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
 </html>
+
+
