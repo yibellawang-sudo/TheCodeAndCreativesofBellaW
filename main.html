@@ -160,7 +160,7 @@
                 padding: 0 2rem;
                 position: relative;
                 z-index: 1;
-                opacity: 0;
+                opacity:1;
                 animation: fadeInUp 0.8s ease-out 0.3s backwards;
             }
 
@@ -217,9 +217,11 @@
             .projects {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                justify-items: center;
+                justify-content: center;
                 gap: 2rem;
-                padding: 3rem clamp(1rem, 8vw, 8rem) 4rem;
-                max-width: 1400px;
+                padding: 3rem clamp(1rem, 8vw, 8rem) 2.5rem;
+                max-width: 2000px;
                 margin: 0 auto;
                 position: relative;
                 z-index: 1;
@@ -245,11 +247,14 @@
                 backdrop-filter: blur(20px);
                 border: 1px solid rgba(0, 255, 255, 0.2);
                 border-radius: 24px;
-                padding: 2.5rem;
+                padding: 1.5rem;
                 transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                 position: relative;
                 overflow: hidden;
                 animation: fadeInUp 0.8s ease-out backwards;
+                width: auto;
+                min-width: 320px;
+                max-width: 500px;
             }
 
             .card:nth-child(1) { animation-delay: 0.4s; }
@@ -287,6 +292,9 @@
                 letter-spacing: -0.01em;
                 position: relative;
                 z-index: 1;
+                white-space: normal;
+                word-wrap: break-word;
+                line-height: 1.3;
             }
 
             .card p {
@@ -620,7 +628,7 @@
 
                 .projects {
                     grid-template-columns: 1fr;
-                    padding: 2rem 1.5rem 3rem;
+                    padding: 2rem 1.5rem 2.5rem;
                 }
 
                 .card {
@@ -659,18 +667,18 @@
 
     <section id="about" class="about">
         <div class="about-card">
-        <h2>About Me</h2>
-        <p>Hiii! I'm Bella — a creator who lives at the intersection of code and creativity. I believe the best projects are the ones that make you stop and think "wait, how does that work?" and then pull you in to explore.</p>
-        <p>Whether I'm visualizing infinite fractals, building productivity tools with personality, or creating platforms to help people practice their craft, I'm always looking for ways to make technology feel more human, more playful, and more alive.</p>
-        <p>When I'm not coding, you'll find me exploring mathematical curiosities, experimenting with new design trends, or thinking about how we can build tools that genuinely help people grow.</p>
-        <div class="skills">
+            <h2>About Me</h2>
+            <p>Hey there! I’m Bella — a creator who loves mixing code, math, and art to build things that make people stop and think. I’m drawn to projects that start with “wait, how does that even work?” and end with a spark of curiosity.</p>
+            <p>I live for that intersection of logic and imagination — visualizing infinite fractals, designing tools that make productivity actually fun, or building platforms that help people grow their craft. To me, technology isn’t just about efficiency — it’s about emotion, wonder, and play.</p>
+            <p>When I’m not coding, you’ll probably find me sketching out random design ideas, diving into mathematical rabbit holes, or thinking about how small details in a user interface can make someone smile. Lately, I’ve been exploring computational art, creative coding, and the question of how tech can feel a little more human.</p>
+            <div class="skills">
             <span class="skill-tag">JavaScript</span>
             <span class="skill-tag">React</span>
             <span class="skill-tag">WebGL</span>
             <span class="skill-tag">Electron</span>
             <span class="skill-tag">CSS/Animation</span>
             <span class="skill-tag">UI/UX Design</span>
-        </div>
+            </div>
         </div>
     </section>
 
@@ -678,102 +686,102 @@
 
     <section class="projects">
         <div class="card">
-        <div class="card-accent"></div>
-        <h2>Infinity Visualizer</h2>
-        <p>A real-time fractal explorer that brings the Mandelbrot, Julia, and Burning Ship sets to life. Built to make chaos and math feel visual, intuitive, and endlessly explorable.</p>
-        <div class="card-buttons">
+            <div class="card-accent"></div>
+            <h2>Infinity Visualizer</h2>
+            <p>An interactive fractal explorer that brings the Mandelbrot, Julia, and Burning Ship sets to life. Think of it as a window into mathematical infinity — chaotic, mesmerizing, and endlessly explorable.</p>
+            <div class="card-buttons">
             <button class="btn btn-primary" onclick="openModal('modal1')">Learn More</button>
-            <a href="#" class="btn btn-secondary">Try It!</a>
-        </div>
+            <a href="https://yibellawang-sudo.github.io/InfinityVisualizer/" target="_blank" class="btn btn-secondary"><span>Try It! →</span></a>
+            </div>
         </div>
 
         <div class="card">
-        <div class="card-accent"></div>
-        <h2>Procrastination Timer</h2>
-        <p>A focus app with personality — animated feedback and humorous "roasts" that make productivity fun instead of painful. Built with Electron, HTML, and CSS.</p>
-        <div class="card-buttons">
+            <div class="card-accent"></div>
+            <h2>Procrastination Timer</h2>
+            <p>A focus app with a sense of humor — complete with animated feedback, light-hearted “roasts,” and enough personality to make staying productive actually enjoyable. Built because I got tired of apps that made focus feel like punishment.</p>
+            <div class="card-buttons">
             <button class="btn btn-primary" onclick="openModal('modal2')">Learn More</button>
-            <a href="#" class="btn btn-secondary">Download App</a>
-        </div>
+            <a href="https://github.com/yibellawang-sudo/ProcrastinationTimer" class="btn btn-secondary">Download App</a>
+            </div>
         </div>
 
         <div class="card">
-        <div class="card-accent"></div>
-        <h2>INeedToPracticeMoreImpromptus</h2>
-        <p>A simple but powerful speech practice site that gives random prompts, timed prep, and a 5-minute recording window — perfect for honing impromptu speaking skills.</p>
-        <div class="card-buttons">
+            <div class="card-accent"></div>
+            <h2>INeedToPracticeMoreImpromptus</h2>
+            <p>A minimalist speech practice tool that gives you random prompts, prep time, and a 5-minute speaking window — perfect for building quick thinking and confidence. Made because I couldn’t find one that fit how I actually practiced.</p>
+            <div class="card-buttons">
             <button class="btn btn-primary" onclick="openModal('modal3')">Learn More</button>
-            <a href="#" class="btn btn-secondary">Start Practising!</a>
-        </div>
+            <a href="https://yibellawang-sudo.github.io/INeedToPracticeMoreImpromptus/main.html" class="btn btn-secondary">Start Practising!</a>
+            </div>
         </div>
     </section>
 
-    <!-- modal 1: Infinity Visualizer -->
+    <!-- Modal 1: Infinity Visualizer -->
     <div id="modal1" class="modal">
         <div class="modal-content">
-        <span class="close" onclick="closeModal('modal1')">&times;</span>
-        <h2>Infinity Visualizer</h2>
-        <p>Ever wondered what infinity looks like? This interactive fractal explorer lets you dive deep into the mathematical beauty of the Mandelbrot set, Julia sets, and the Burning Ship fractal.</p>
-        <p><strong>Key Features:</strong></p>
-        <ul>
-            <li>Real-time rendering with GPU acceleration</li>
-            <li>Infinite zoom capabilities — explore as deep as you want</li>
-            <li>Multiple fractal types with customizable parameters</li>
-            <li>Color palette editor for creating stunning visualizations</li>
-            <li>Screenshot and share your discoveries</li>
-        </ul>
-        <p><strong>Tech Stack:</strong> WebGL, JavaScript, HTML5 Canvas</p>
-        <p>This project taught me a lot about optimization, complex mathematics, and how to make abstract concepts tangible and interactive.</p>
-        <div class="modal-buttons">
-            <a href="#" class="btn btn-primary">Check it out!</a>
-            <a href="#" class="btn btn-secondary">View on GitHub</a>
-        </div>
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <h2>Infinity Visualizer</h2>
+            <p>Ever wondered what infinity *looks* like? This fractal explorer lets you zoom endlessly into the Mandelbrot, Julia, and Burning Ship sets — revealing intricate, self-repeating patterns that blend chaos and order.</p>
+            <p><strong>Key Features:</strong></p>
+            <ul>
+            <li>Real-time GPU rendering for smooth exploration</li>
+            <li>Infinite zoom — go as deep as your curiosity takes you</li>
+            <li>Multiple fractal modes with tweakable parameters</li>
+            <li>Custom color palettes to make your own visual worlds</li>
+            <li>Screenshot your discoveries and share them</li>
+            </ul>
+            <p><strong>Tech Stack:</strong> WebGL, JavaScript, HTML5 Canvas</p>
+            <p>This project taught me how to blend abstract math with intuitive design — turning something as theoretical as chaos theory into an experience you can actually *feel*.</p>
+            <div class="modal-buttons">
+            <a href="https://yibellawang-sudo.github.io/InfinityVisualizer/" class="btn btn-primary">Check it out!</a>
+            <a href="https://github.com/yibellawang-sudo/InfinityVisualizer" class="btn btn-secondary">View on GitHub</a>
+            </div>
         </div>
     </div>
 
     <!-- Modal 2: Procrastination Timer -->
     <div id="modal2" class="modal">
         <div class="modal-content">
-        <span class="close" onclick="closeModal('modal2')">&times;</span>
-        <h2>Procrastination Timer</h2>
-        <p>Productivity apps are usually boring. This one isn't. It combines Pomodoro timing with playful animations and personality-driven feedback that actually makes you want to focus.</p>
-        <p><strong>Key Features:</strong></p>
-        <ul>
-            <li>Customizable work/break intervals</li>
-            <li>Humorous "roasts" when you try to quit early</li>
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <h2>Procrastination Timer</h2>
+            <p>Most productivity apps are sterile and boring. This one isn’t. It combines Pomodoro-style focus timing with playful animation and feedback that makes working feel like a game, not a grind.</p>
+            <p><strong>Key Features:</strong></p>
+            <ul>
+            <li>Customizable work and break intervals</li>
+            <li>Funny “roasts” if you try to give up early</li>
             <li>Animated characters that react to your progress</li>
-            <li>Daily streak tracking and statistics</li>
-            <li>Minimal design that stays out of your way</li>
-        </ul>
-        <p><strong>Tech Stack:</strong> Electron, JavaScript, CSS Animations</p>
-        <p>Built this because I was tired of productivity apps that felt like chores. Sometimes you need a little personality to stay motivated.</p>
-        <div class="modal-buttons">
-            <a href="#" class="btn btn-primary">Download for Mac/Windows →</a>
-            <a href="#" class="btn btn-secondary">View on GitHub</a>
-        </div>
+            <li>Daily streaks and gentle stats tracking</li>
+            <li>Clean, minimal interface that stays out of your way</li>
+            </ul>
+            <p><strong>Tech Stack:</strong> Electron, JavaScript, CSS Animations</p>
+            <p>I made this because staying focused shouldn’t feel robotic. A little humor can make discipline way more sustainable.</p>
+            <div class="modal-buttons">
+            <a href="https://github.com/yibellawang-sudo/ProcrastinationTimer" class="btn btn-primary">Download for Mac/Windows →</a>
+            <a href="https://github.com/yibellawang-sudo/ProcrastinationTimer/releases" class="btn btn-secondary">View on GitHub</a>
+            </div>
         </div>
     </div>
 
     <!-- Modal 3: Speech Practice -->
     <div id="modal3" class="modal">
         <div class="modal-content">
-        <span class="close" onclick="closeModal('modal3')">&times;</span>
-        <h2>INeedToPracticeMoreImpromptus</h2>
-        <p>Public speaking is a skill, and like any skill, it gets better with practice. This tool gives you random prompts and timed practice sessions to build confidence in impromptu speaking.</p>
-        <p><strong>Key Features:</strong></p>
-        <ul>
-            <li>Hundreds of diverse speaking prompts</li>
-            <li>Timed preparation period (30 seconds to 2 minutes)</li>
-            <li>5-minute speaking timer with visual cues</li>
-            <li>Progress tracking across sessions</li>
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <h2>INeedToPracticeMoreImpromptus</h2>
+            <p>Public speaking isn’t about perfection — it’s about thinking on your feet. This web app gives you random prompts, timed prep, and a built-in speech timer to help you get better through consistent, low-pressure practice.</p>
+            <p><strong>Key Features:</strong></p>
+            <ul>
+            <li>Hundreds of random, thought-provoking prompts</li>
+            <li>Timed prep sessions (30 seconds–2 minutes)</li>
+            <li>5-minute speaking timer with visual progress cues</li>
+            <li>Track progress and revisit past sessions</li>
             <li>Category filters (persuasive, informative, storytelling, etc.)</li>
-        </ul>
-        <p><strong>Tech Stack:</strong> React, JavaScript, Local Storage</p>
-        <p>Created this after joining a debate club and realizing I needed more structured practice. Now it's helping others get better at thinking on their feet.</p>
-        <div class="modal-buttons">
-            <a href="#" class="btn btn-primary">Check it out!</a>
-            <a href="#" class="btn btn-secondary">View on GitHub</a>
-        </div>
+            </ul>
+            <p><strong>Tech Stack:</strong> React, JavaScript, Local Storage</p>
+            <p>I built this after realizing that spontaneous speaking is a muscle — and like any muscle, it needs regular, intentional reps. Now it’s helping others do the same.</p>
+            <div class="modal-buttons">
+            <a href="https://yibellawang-sudo.github.io/INeedToPracticeMoreImpromptus/main.html" class="btn btn-primary">Check it out!</a>
+            <a href="https://github.com/yibellawang-sudo/INeedToPracticeMoreImpromptus" class="btn btn-secondary">View on GitHub</a>
+            </div>
         </div>
     </div>
 
@@ -949,7 +957,5 @@
     </script>
 </body>
 </html>
-
-<!--latest ver-->
 
 
